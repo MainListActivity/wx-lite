@@ -3,6 +3,10 @@
 > **超轻量（服务端常驻内存约 ~10MB RSS）、零专有依赖、AI 友好的微信小程序 `dist` 产物本地预览与调试工具（Rust CLI）**  
 > *Ultra-lightweight (~10MB server RSS), clean-room, AI-friendly WeChat MiniProgram `dist` preview & debugging Rust CLI.*
 
+<p align="center">
+  <img src="./assets/promo.svg" width="100%" alt="wx-lite 宣传演示动画" />
+</p>
+
 ---
 
 ## 1. 项目简介与核心优势 / Overview & Key Advantages

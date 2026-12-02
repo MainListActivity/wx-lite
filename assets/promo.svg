@@ -1,0 +1,620 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="wx-lite 宣传演示动画">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="55%" stop-color="#0E1528"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+
+    <radialGradient id="emeraldGlow" cx="18%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="cyanGlow" cx="85%" cy="82%" r="46%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#07C160"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+
+    <linearGradient id="redBarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#F87171"/>
+    </linearGradient>
+
+    <linearGradient id="greenCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B2320"/>
+      <stop offset="100%" stop-color="#0F1C24"/>
+    </linearGradient>
+
+    <linearGradient id="ctaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0A2922"/>
+      <stop offset="50%" stop-color="#0E2230"/>
+      <stop offset="100%" stop-color="#0B2428"/>
+    </linearGradient>
+
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-width="0.6" stroke-opacity="0.06"/>
+    </pattern>
+
+    <clipPath id="stageClip">
+      <rect x="28" y="88" width="1224" height="540" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* 20s seamless scene choreography */
+    .scene-1 {
+      animation: scene1Anim 20s linear infinite;
+    }
+    .scene-2 {
+      animation: scene2Anim 20s linear infinite;
+    }
+    .scene-3 {
+      animation: scene3Anim 20s linear infinite;
+    }
+    .scene-4 {
+      animation: scene4Anim 20s linear infinite;
+    }
+
+    @keyframes scene1Anim {
+      0%     { opacity: 1; transform: translateY(0px); }
+      21%    { opacity: 1; transform: translateY(0px); }
+      24%    { opacity: 0; transform: translateY(-8px); }
+      24.1%  { opacity: 0; transform: translateY(10px); }
+      97%    { opacity: 0; transform: translateY(10px); }
+      100%   { opacity: 1; transform: translateY(0px); }
+    }
+
+    @keyframes scene2Anim {
+      0%     { opacity: 0; transform: translateY(10px); }
+      22%    { opacity: 0; transform: translateY(10px); }
+      25%    { opacity: 1; transform: translateY(0px); }
+      48%    { opacity: 1; transform: translateY(0px); }
+      51%    { opacity: 0; transform: translateY(-8px); }
+      100%   { opacity: 0; transform: translateY(-8px); }
+    }
+
+    @keyframes scene3Anim {
+      0%     { opacity: 0; transform: translateY(10px); }
+      49%    { opacity: 0; transform: translateY(10px); }
+      52%    { opacity: 1; transform: translateY(0px); }
+      75%    { opacity: 1; transform: translateY(0px); }
+      78%    { opacity: 0; transform: translateY(-8px); }
+      100%   { opacity: 0; transform: translateY(-8px); }
+    }
+
+    @keyframes scene4Anim {
+      0%     { opacity: 0; transform: translateY(10px); }
+      76%    { opacity: 0; transform: translateY(10px); }
+      79%    { opacity: 1; transform: translateY(0px); }
+      97.5%  { opacity: 1; transform: translateY(0px); }
+      100%   { opacity: 0; transform: translateY(-8px); }
+    }
+
+    /* Timeline progress line (width 1176px) */
+    .progress-line {
+      stroke-dasharray: 1176;
+      stroke-dashoffset: 1176;
+      animation: progressAnim 20s linear infinite;
+    }
+    @keyframes progressAnim {
+      0%   { stroke-dashoffset: 1176; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    /* Bottom chapter pills */
+    .pill-1 { animation: pill1Anim 20s linear infinite; }
+    .pill-2 { animation: pill2Anim 20s linear infinite; }
+    .pill-3 { animation: pill3Anim 20s linear infinite; }
+    .pill-4 { animation: pill4Anim 20s linear infinite; }
+
+    @keyframes pill1Anim {
+      0%, 23% { opacity: 1; }
+      24%, 98% { opacity: 0.42; }
+      100% { opacity: 1; }
+    }
+    @keyframes pill2Anim {
+      0%, 23% { opacity: 0.42; }
+      24%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0.42; }
+    }
+    @keyframes pill3Anim {
+      0%, 50% { opacity: 0.42; }
+      51%, 77% { opacity: 1; }
+      78%, 100% { opacity: 0.42; }
+    }
+    @keyframes pill4Anim {
+      0%, 77% { opacity: 0.42; }
+      78%, 99% { opacity: 1; }
+      100% { opacity: 0.42; }
+    }
+
+    /* Scene 2 staggered terminal lines + HMR pulse */
+    .s2-l1 { animation: s2L1 20s linear infinite; }
+    .s2-l2 { animation: s2L2 20s linear infinite; }
+    .s2-l3 { animation: s2L3 20s linear infinite; }
+    .s2-l4 { animation: s2L4 20s linear infinite; }
+    .hmr-badge { animation: hmrPulse 20s linear infinite; }
+
+    @keyframes s2L1 {
+      0%, 24% { opacity: 0; }
+      26%, 51% { opacity: 1; }
+      52%, 100% { opacity: 0; }
+    }
+    @keyframes s2L2 {
+      0%, 27% { opacity: 0; }
+      29%, 51% { opacity: 1; }
+      52%, 100% { opacity: 0; }
+    }
+    @keyframes s2L3 {
+      0%, 30% { opacity: 0; }
+      32%, 51% { opacity: 1; }
+      52%, 100% { opacity: 0; }
+    }
+    @keyframes s2L4 {
+      0%, 34% { opacity: 0; }
+      36%, 51% { opacity: 1; }
+      52%, 100% { opacity: 0; }
+    }
+    @keyframes hmrPulse {
+      0%, 35% { opacity: 0; transform: translateY(6px); }
+      37%, 47% { opacity: 1; transform: translateY(0px); }
+      51%, 100% { opacity: 0; transform: translateY(-4px); }
+    }
+
+    /* Scene 3 DevTools breakpoint pulse */
+    .bp-glow {
+      animation: bpBlink 20s ease-in-out infinite;
+    }
+    @keyframes bpBlink {
+      0%, 52% { opacity: 0.65; }
+      60% { opacity: 1; }
+      68% { opacity: 0.6; }
+      76% { opacity: 1; }
+      78%, 100% { opacity: 0.65; }
+    }
+
+    /* Scene 4 AI CLI staggered lines + tap ripple + Count 0 -> 1 */
+    .s4-l1 { animation: s4L1 20s linear infinite; }
+    .s4-l2 { animation: s4L2 20s linear infinite; }
+    .s4-l3 { animation: s4L3 20s linear infinite; }
+    .tap-ripple {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rippleAnim 20s ease-out infinite;
+    }
+    .count-zero { animation: countZeroAnim 20s linear infinite; }
+    .count-one { animation: countOneAnim 20s linear infinite; }
+
+    @keyframes s4L1 {
+      0%, 78% { opacity: 0; }
+      80%, 99% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes s4L2 {
+      0%, 84% { opacity: 0; }
+      86%, 99% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes s4L3 {
+      0%, 88% { opacity: 0; }
+      90%, 99% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes rippleAnim {
+      0%, 80% { opacity: 0; transform: scale(0.3); }
+      82% { opacity: 0.9; transform: scale(0.8); }
+      86% { opacity: 0; transform: scale(2.4); }
+      100% { opacity: 0; transform: scale(2.4); }
+    }
+    @keyframes countZeroAnim {
+      0%, 77% { opacity: 0; }
+      78%, 83.5% { opacity: 1; }
+      85%, 100% { opacity: 0; }
+    }
+    @keyframes countOneAnim {
+      0%, 84% { opacity: 0; }
+      85.5%, 99% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .live-dot {
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+  </style>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1280" height="720" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="1280" height="720" fill="url(#gridPattern)"/>
+  <rect x="0" y="0" width="1280" height="720" fill="url(#emeraldGlow)"/>
+  <rect x="0" y="0" width="1280" height="720" fill="url(#cyanGlow)"/>
+  <rect x="8" y="8" width="1264" height="704" rx="18" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Persistent Top Chrome -->
+  <g id="top-chrome">
+    <rect x="32" y="20" width="1216" height="56" rx="14" fill="#0F172A" fill-opacity="0.88" stroke="#1E293B" stroke-width="1.2"/>
+    <circle cx="58" cy="48" r="5" fill="#07C160" class="live-dot"/>
+    <text x="74" y="54" class="sans" font-size="20" font-weight="800" fill="#F8FAFC">wx-lite</text>
+    <rect x="150" y="35" width="56" height="24" rx="12" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="178" y="51" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#34D399">v0.1.0</text>
+    <line x1="222" y1="36" x2="222" y2="60" stroke="#334155" stroke-width="1.2"/>
+    <text x="238" y="53" class="sans" font-size="14" font-weight="500" fill="#CBD5E1">极轻量 AI 友好型微信小程序 dist 预览与调试工具</text>
+
+    <rect x="944" y="34" width="284" height="28" rx="14" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="1086" y="52" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#7DD3FC">MIT Open Source · Zero Tencent API</text>
+  </g>
+
+  <!-- Main Stage -->
+  <g clip-path="url(#stageClip)">
+
+    <!-- ==================== SCENE 1 (0% - 24%) ==================== -->
+    <g class="scene-1">
+      <rect x="470" y="102" width="340" height="28" rx="14" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="640" y="120" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#34D399">SCENE 01 · 告别臃肿 · 10MB 极速平替</text>
+
+      <text x="640" y="172" text-anchor="middle" class="sans" font-size="34" font-weight="800" fill="#F8FAFC">写代码用顺手的 IDE，小程序预览调试只需 10MB</text>
+      <text x="640" y="204" text-anchor="middle" class="sans" font-size="15" fill="#94A3B8">Keep VS Code / Cursor / Zed / Neovim — drop the multi-GB Electron shell</text>
+
+      <!-- Left Comparison Card: Legacy DevTools -->
+      <rect x="60" y="228" width="556" height="332" rx="16" fill="#131624" stroke="#EF4444" stroke-opacity="0.38" stroke-width="1.4"/>
+      <circle cx="96" cy="264" r="6" fill="#EF4444"/>
+      <text x="114" y="271" class="sans" font-size="21" font-weight="700" fill="#FCA5A5">传统微信开发者工具</text>
+      <rect x="442" y="251" width="146" height="24" rx="12" fill="#EF4444" fill-opacity="0.15" stroke="#EF4444" stroke-opacity="0.35" stroke-width="1"/>
+      <text x="515" y="267" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#FCA5A5">Heavy Electron Shell</text>
+
+      <text x="90" y="334" class="mono" font-size="42" font-weight="800" fill="#F87171">2,840 MB</text>
+      <text x="306" y="334" class="mono" font-size="18" font-weight="600" fill="#94A3B8">RAM</text>
+
+      <rect x="90" y="354" width="496" height="18" rx="9" fill="#1E293B"/>
+      <rect x="90" y="354" width="474" height="18" rx="9" fill="url(#redBarGrad)"/>
+
+      <line x1="90" y1="394" x2="586" y2="394" stroke="#1E293B" stroke-width="1"/>
+
+      <text x="92" y="428" class="sans" font-size="15" fill="#E2E8F0"><tspan fill="#F87171" font-weight="700">✕  </tspan>强制扫码登录 · 受真实 AppID 与权限体系捆绑</text>
+      <text x="92" y="466" class="sans" font-size="15" fill="#E2E8F0"><tspan fill="#F87171" font-weight="700">✕  </tspan>闭源重型壳 · Electron + 多进程 Chromium 吃满内存</text>
+      <text x="92" y="504" class="sans" font-size="15" fill="#E2E8F0"><tspan fill="#F87171" font-weight="700">✕  </tspan>启动慢、占风扇 · 缺少轻量命令行控制面给 AI 调用</text>
+      <text x="92" y="538" class="mono" font-size="12" fill="#64748B">Legacy desktop bundle: &gt; 1.2 GB install footprint</text>
+
+      <!-- Right Comparison Card: wx-lite -->
+      <rect x="664" y="228" width="556" height="332" rx="16" fill="url(#greenCardGrad)" stroke="#10B981" stroke-width="1.8"/>
+      <circle cx="700" cy="264" r="6" fill="#07C160"/>
+      <text x="718" y="271" class="sans" font-size="21" font-weight="700" fill="#ECFDF5">wx-lite (Rust CLI)</text>
+      <rect x="1068" y="251" width="124" height="24" rx="12" fill="#07C160" fill-opacity="0.22" stroke="#10B981" stroke-opacity="0.6" stroke-width="1"/>
+      <text x="1130" y="267" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#6EE7B7">Clean-Room</text>
+
+      <text x="694" y="334" class="mono" font-size="42" font-weight="800" fill="#10B981">10.1 MB</text>
+      <text x="884" y="334" class="mono" font-size="18" font-weight="600" fill="#94A3B8">RAM</text>
+      <rect x="944" y="305" width="96" height="28" rx="14" fill="#10B981" fill-opacity="0.22" stroke="#10B981" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="992" y="324" text-anchor="middle" class="mono" font-size="14" font-weight="800" fill="#34D399">-99.6%</text>
+
+      <rect x="694" y="354" width="496" height="18" rx="9" fill="#1E293B"/>
+      <rect x="694" y="354" width="14" height="18" rx="7" fill="#07C160"/>
+      <text x="720" y="368" class="mono" font-size="12" font-weight="600" fill="#6EE7B7">0.35% of legacy memory footprint</text>
+
+      <line x1="694" y1="394" x2="1190" y2="394" stroke="#1E3A34" stroke-width="1"/>
+
+      <text x="696" y="428" class="sans" font-size="15" fill="#ECFDF5"><tspan fill="#07C160" font-weight="700">✓  </tspan>4.2 MB 单文件 · Rust (axum + tokio) 零运行时依赖</text>
+      <text x="696" y="466" class="sans" font-size="15" fill="#ECFDF5"><tspan fill="#07C160" font-weight="700">✓  </tspan>免登录 · 零腾讯 API · MIT 开源 glass-easel 编译内核</text>
+      <text x="696" y="504" class="sans" font-size="15" fill="#ECFDF5"><tspan fill="#07C160" font-weight="700">✓  </tspan>通吃 Taro 1/2/3 · uni-app · 原生微信小程序 dist 目录</text>
+      <text x="696" y="538" class="mono" font-size="12" fill="#34D399">Single static binary · Ready for local dev &amp; AI agents</text>
+
+      <!-- Bottom Highlights -->
+      <rect x="214" y="576" width="250" height="34" rx="17" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="339" y="598" text-anchor="middle" class="mono" font-size="13" fill="#CBD5E1">Rust Native · 4.2 MB Binary</text>
+
+      <rect x="484" y="576" width="312" height="34" rx="17" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="640" y="598" text-anchor="middle" class="mono" font-size="13" fill="#34D399">Zero Login · Zero Proprietary API</text>
+
+      <rect x="816" y="576" width="250" height="34" rx="17" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="941" y="598" text-anchor="middle" class="mono" font-size="13" fill="#7DD3FC">Taro / uni-app / Native dist</text>
+    </g>
+
+    <!-- ==================== SCENE 2 (24% - 51%) ==================== -->
+    <g class="scene-2">
+      <rect x="52" y="102" width="236" height="28" rx="14" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="170" y="120" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#34D399">SCENE 02 · 一行命令热重载</text>
+      <text x="306" y="123" class="sans" font-size="24" font-weight="800" fill="#F8FAFC">一行命令 · 秒开模拟器与毫秒级文件热重载</text>
+
+      <!-- Left Terminal Card -->
+      <rect x="52" y="148" width="664" height="454" rx="16" fill="#0B1220" stroke="#334155" stroke-width="1.4"/>
+      <path d="M 52 164 A 16 16 0 0 1 68 148 L 700 148 A 16 16 0 0 1 716 164 L 716 188 L 52 188 Z" fill="#162033"/>
+      <circle cx="78" cy="168" r="6" fill="#EF4444"/>
+      <circle cx="98" cy="168" r="6" fill="#F59E0B"/>
+      <circle cx="118" cy="168" r="6" fill="#10B981"/>
+      <text x="384" y="173" text-anchor="middle" class="mono" font-size="13" fill="#94A3B8">zsh — wx-lite serve ./dist --open</text>
+
+      <g class="s2-l1">
+        <text x="82" y="232" class="mono" font-size="17" font-weight="700" fill="#38BDF8">$ <tspan fill="#F8FAFC">wx-lite serve ./dist --open</tspan></text>
+      </g>
+      <g class="s2-l2">
+        <text x="82" y="284" class="mono" font-size="16" fill="#34D399">✓ Compiled Taro 3 + WXS bundle in <tspan fill="#F8FAFC" font-weight="700">14ms</tspan></text>
+      </g>
+      <g class="s2-l3">
+        <text x="82" y="336" class="mono" font-size="16" fill="#34D399">✓ Listening on <tspan fill="#7DD3FC">http://127.0.0.1:9100</tspan> <tspan fill="#A7F3D0">(RSS: 10.1 MB)</tspan></text>
+      </g>
+      <g class="s2-l4">
+        <text x="82" y="388" class="mono" font-size="16" font-weight="600" fill="#FBBF24">⚡ HMR: pages/index/index.wxml reloaded</text>
+        <text x="82" y="426" class="mono" font-size="14" fill="#94A3B8">→ WebSocket pushed incremental patch to browser in 2ms</text>
+      </g>
+
+      <!-- Terminal Bottom Architecture Pill Box -->
+      <rect x="80" y="468" width="608" height="110" rx="12" fill="#111C2E" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="104" y="498" class="sans" font-size="15" font-weight="700" fill="#E2E8F0">内置 notify 文件监听 + glass-easel 增量编译</text>
+      <text x="104" y="524" class="sans" font-size="13" fill="#94A3B8">保存即刷新：无需切出你的主力 IDE，自动同步 WXML / WXSS / WXS / JS 变更</text>
+      <rect x="104" y="538" width="76" height="24" rx="6" fill="#10B981" fill-opacity="0.16"/>
+      <text x="142" y="554" text-anchor="middle" class="mono" font-size="12" fill="#34D399">.wxml</text>
+      <rect x="190" y="538" width="76" height="24" rx="6" fill="#38BDF8" fill-opacity="0.16"/>
+      <text x="228" y="554" text-anchor="middle" class="mono" font-size="12" fill="#7DD3FC">.wxss</text>
+      <rect x="276" y="538" width="70" height="24" rx="6" fill="#F59E0B" fill-opacity="0.16"/>
+      <text x="311" y="554" text-anchor="middle" class="mono" font-size="12" fill="#FCD34D">.wxs</text>
+      <rect x="356" y="538" width="96" height="24" rx="6" fill="#A855F7" fill-opacity="0.16"/>
+      <text x="404" y="554" text-anchor="middle" class="mono" font-size="12" fill="#D8B4FE">WS Reload</text>
+
+      <!-- Right Sleek Phone Mockup -->
+      <rect x="764" y="142" width="440" height="466" rx="34" fill="#0F172A" stroke="#334155" stroke-width="2.2"/>
+      <rect x="780" y="158" width="408" height="434" rx="24" fill="#F3F4F6"/>
+
+      <!-- Phone Status Bar & WeChat Nav Capsule -->
+      <text x="806" y="182" class="sans" font-size="12" font-weight="700" fill="#111827">9:41</text>
+      <text x="1148" y="182" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#111827">5G  100%</text>
+
+      <rect x="780" y="190" width="408" height="44" fill="#FFFFFF"/>
+      <line x1="780" y1="234" x2="1188" y2="234" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="984" y="218" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#111827">wx-lite</text>
+      <rect x="1096" y="199" width="76" height="26" rx="13" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+      <circle cx="1116" cy="212" r="2.2" fill="#111827"/>
+      <circle cx="1123" cy="212" r="2.2" fill="#111827"/>
+      <circle cx="1130" cy="212" r="2.2" fill="#111827"/>
+      <line x1="1140" y1="204" x2="1140" y2="220" stroke="#D1D5DB" stroke-width="1"/>
+      <circle cx="1156" cy="212" r="5" fill="none" stroke="#111827" stroke-width="1.5"/>
+      <circle cx="1156" cy="212" r="2" fill="#111827"/>
+
+      <!-- HMR Reloaded Floating Badge -->
+      <g class="hmr-badge">
+        <rect x="984" y="246" width="186" height="30" rx="15" fill="#065F46" stroke="#10B981" stroke-width="1.2"/>
+        <text x="1077" y="266" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#ECFDF5">⚡ HMR Reloaded</text>
+      </g>
+
+      <!-- MiniProgram Card -->
+      <rect x="804" y="290" width="360" height="136" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+      <text x="826" y="320" class="mono" font-size="12" fill="#6B7280">pages/index/index</text>
+      <text x="984" y="368" text-anchor="middle" class="mono" font-size="36" font-weight="800" fill="#111827">Count: 0</text>
+      <text x="984" y="402" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#059669">Taro 3 · --wx-rpx synced (375×812)</text>
+
+      <!-- #inc-btn -->
+      <rect x="804" y="444" width="360" height="52" rx="10" fill="#07C160"/>
+      <text x="984" y="476" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#FFFFFF">+1 Increment (#inc-btn)</text>
+
+      <!-- Phone Bottom TabBar -->
+      <path d="M 780 538 L 1188 538 L 1188 568 A 24 24 0 0 1 1164 592 L 804 592 A 24 24 0 0 1 780 568 Z" fill="#FFFFFF"/>
+      <line x1="780" y1="538" x2="1188" y2="538" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="882" y="570" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#07C160">● 首页 (index)</text>
+      <text x="1086" y="570" text-anchor="middle" class="sans" font-size="13" font-weight="500" fill="#9CA3AF">○ 控制台 (logs)</text>
+    </g>
+
+    <!-- ==================== SCENE 3 (51% - 78%) ==================== -->
+    <g class="scene-3">
+      <rect x="52" y="102" width="240" height="28" rx="14" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="172" y="120" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#7DD3FC">SCENE 03 · wx:// 断点调试</text>
+      <text x="310" y="123" class="sans" font-size="24" font-weight="800" fill="#F8FAFC">原生 Chrome DevTools wx:// 源码断点与免跨域代理</text>
+
+      <!-- Left Compact MiniProgram Viewport -->
+      <rect x="52" y="148" width="332" height="454" rx="18" fill="#0F172A" stroke="#334155" stroke-width="1.6"/>
+      <rect x="66" y="164" width="304" height="30" rx="8" fill="#1E293B"/>
+      <text x="80" y="184" class="mono" font-size="12" fill="#94A3B8">http://127.0.0.1:9100</text>
+
+      <!-- Inner Mini View -->
+      <rect x="66" y="204" width="304" height="330" rx="12" fill="#F3F4F6"/>
+      <rect x="66" y="204" width="304" height="36" rx="12" fill="#FFFFFF"/>
+      <text x="218" y="227" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#111827">wx-lite preview</text>
+
+      <!-- Paused Debugger Overlay Banner -->
+      <rect x="80" y="250" width="276" height="34" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+      <text x="218" y="272" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#B45309">⏸ Paused in Chrome DevTools</text>
+
+      <rect x="82" y="300" width="272" height="114" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="218" y="348" text-anchor="middle" class="mono" font-size="28" font-weight="800" fill="#111827">Count: 0</text>
+      <text x="218" y="384" text-anchor="middle" class="mono" font-size="12" fill="#6B7280">this.data.count === 0</text>
+
+      <rect x="82" y="430" width="272" height="46" rx="8" fill="#07C160" fill-opacity="0.88"/>
+      <text x="218" y="459" text-anchor="middle" class="sans" font-size="15" font-weight="700" fill="#FFFFFF">+1 Increment (#inc-btn)</text>
+
+      <!-- Inspector Summary Strip -->
+      <rect x="66" y="546" width="304" height="42" rx="10" fill="#111C2E" stroke="#1E293B" stroke-width="1"/>
+      <text x="218" y="571" text-anchor="middle" class="mono" font-size="12" fill="#7DD3FC">Inspector: AppData · Stack · Mocks</text>
+
+      <!-- Right Chrome DevTools Window -->
+      <rect x="404" y="148" width="824" height="454" rx="16" fill="#0B1220" stroke="#334155" stroke-width="1.5"/>
+
+      <!-- DevTools Tab Bar -->
+      <path d="M 404 164 A 16 16 0 0 1 420 148 L 1212 148 A 16 16 0 0 1 1228 164 L 1228 186 L 404 186 Z" fill="#162033"/>
+      <text x="434" y="172" class="mono" font-size="13" fill="#94A3B8">Elements</text>
+      <text x="524" y="172" class="mono" font-size="13" fill="#94A3B8">Console</text>
+      <text x="610" y="172" class="mono" font-size="13" font-weight="700" fill="#38BDF8">Sources</text>
+      <line x1="606" y1="184" x2="670" y2="184" stroke="#38BDF8" stroke-width="2.5"/>
+      <text x="698" y="172" class="mono" font-size="13" fill="#94A3B8">Network</text>
+      <rect x="1038" y="155" width="174" height="24" rx="12" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="1125" y="171" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#FCD34D">Paused on breakpoint</text>
+
+      <!-- Sources Panel: File Tree + Code -->
+      <rect x="404" y="186" width="208" height="232" fill="#0F172A"/>
+      <line x1="612" y1="186" x2="612" y2="418" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="424" y="216" class="mono" font-size="13" font-weight="700" fill="#38BDF8">▾ wx://</text>
+      <text x="438" y="246" class="mono" font-size="13" fill="#CBD5E1">▾ pages/index/</text>
+      <rect x="420" y="258" width="180" height="28" rx="6" fill="#1E3A5F"/>
+      <text x="454" y="277" class="mono" font-size="13" font-weight="700" fill="#F8FAFC">index.js</text>
+      <text x="454" y="308" class="mono" font-size="13" fill="#94A3B8">index.wxml</text>
+      <text x="454" y="336" class="mono" font-size="13" fill="#94A3B8">index.wxss</text>
+      <text x="438" y="366" class="mono" font-size="13" fill="#94A3B8">app.js</text>
+      <text x="438" y="394" class="mono" font-size="13" fill="#94A3B8">app.json</text>
+
+      <!-- Code Editor -->
+      <text x="632" y="218" class="mono" font-size="13" fill="#64748B">// wx://pages/index/index.js (SourceURL mapped)</text>
+      <text x="632" y="250" class="mono" font-size="14" fill="#64748B">16  <tspan fill="#E2E8F0">onTapInc() {</tspan></text>
+      <text x="632" y="280" class="mono" font-size="14" fill="#64748B">17    <tspan fill="#93C5FD">const</tspan> <tspan fill="#E2E8F0">next = </tspan><tspan fill="#38BDF8">this</tspan><tspan fill="#E2E8F0">.data.count + 1;</tspan></text>
+
+      <!-- Breakpoint Highlight Line 18 -->
+      <rect x="622" y="292" width="590" height="30" rx="5" fill="#1E3A5F" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1" class="bp-glow"/>
+      <rect x="626" y="298" width="22" height="18" rx="4" fill="#38BDF8"/>
+      <text x="637" y="311" text-anchor="middle" class="mono" font-size="12" font-weight="800" fill="#0B1020">18</text>
+      <text x="658" y="312" class="mono" font-size="14" font-weight="700" fill="#F8FAFC">  this.setData({ count: next });</text>
+
+      <text x="632" y="344" class="mono" font-size="14" fill="#64748B">19    <tspan fill="#34D399">wx.request</tspan><tspan fill="#E2E8F0">({ url: 'https://api.example.com/hit' });</tspan></text>
+      <text x="632" y="372" class="mono" font-size="14" fill="#64748B">20  <tspan fill="#E2E8F0">}</tspan></text>
+
+      <!-- Scope Box -->
+      <rect x="632" y="384" width="574" height="28" rx="6" fill="#111C2E" stroke="#1E293B" stroke-width="1"/>
+      <text x="646" y="403" class="mono" font-size="12" font-weight="700" fill="#FBBF24">Scope:</text>
+      <text x="702" y="403" class="mono" font-size="12" fill="#E2E8F0">this.data = { count: 0 }   |   next = 1</text>
+
+      <!-- Lower Network & Mock Panel -->
+      <line x1="404" y1="418" x2="1228" y2="418" stroke="#334155" stroke-width="1.2"/>
+      <rect x="404" y="418" width="824" height="34" fill="#131D2E"/>
+      <text x="424" y="440" class="mono" font-size="13" font-weight="700" fill="#E2E8F0">Network &amp; Mock</text>
+      <rect x="560" y="424" width="166" height="22" rx="11" fill="#10B981" fill-opacity="0.16"/>
+      <text x="643" y="439" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#34D399">Rust Zero-CORS Proxy</text>
+
+      <!-- Proxy Row -->
+      <rect x="422" y="464" width="788" height="48" rx="8" fill="#0F1A2B" stroke="#1E293B" stroke-width="1"/>
+      <rect x="436" y="476" width="54" height="24" rx="6" fill="#38BDF8" fill-opacity="0.18"/>
+      <text x="463" y="492" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#38BDF8">POST</text>
+      <text x="504" y="493" class="mono" font-size="14" font-weight="600" fill="#F8FAFC">/__wx_lite/proxy -&gt; 200 OK (CORS-Free)</text>
+      <rect x="1044" y="476" width="152" height="24" rx="12" fill="#10B981" fill-opacity="0.18"/>
+      <text x="1120" y="492" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#34D399">12ms · Rust Forward</text>
+
+      <!-- Mock Row -->
+      <rect x="422" y="524" width="788" height="60" rx="8" fill="#0F1A2B" stroke="#1E293B" stroke-width="1"/>
+      <rect x="436" y="542" width="74" height="24" rx="6" fill="#F59E0B" fill-opacity="0.18"/>
+      <text x="473" y="558" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FCD34D">MOCKED</text>
+      <text x="524" y="559" class="mono" font-size="14" font-weight="600" fill="#F8FAFC">wx.login -&gt; {"code": "ai_mock_code_999"} (Mocked)</text>
+    </g>
+
+    <!-- ==================== SCENE 4 (78% - 100%) ==================== -->
+    <g class="scene-4">
+      <rect x="52" y="102" width="260" height="28" rx="14" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="182" y="120" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#34D399">SCENE 04 · AI --json 闭环操控</text>
+      <text x="330" y="123" class="sans" font-size="24" font-weight="800" fill="#F8FAFC">AI Coding Agent 极度友好 · --json 远程闭环操控</text>
+
+      <!-- Left AI CLI Terminal -->
+      <rect x="52" y="148" width="706" height="388" rx="16" fill="#0B1220" stroke="#334155" stroke-width="1.4"/>
+      <path d="M 52 164 A 16 16 0 0 1 68 148 L 742 148 A 16 16 0 0 1 758 164 L 758 188 L 52 188 Z" fill="#162033"/>
+      <circle cx="78" cy="168" r="6" fill="#EF4444"/>
+      <circle cx="98" cy="168" r="6" fill="#F59E0B"/>
+      <circle cx="118" cy="168" r="6" fill="#10B981"/>
+      <text x="405" y="173" text-anchor="middle" class="mono" font-size="13" fill="#94A3B8">AI Agent CLI Loop — Claude Code / Codex / Antigravity</text>
+
+      <!-- Command 1 -->
+      <g class="s4-l1">
+        <rect x="76" y="206" width="658" height="90" rx="10" fill="#111C2E" stroke="#1E293B" stroke-width="1"/>
+        <text x="96" y="236" class="mono" font-size="15" font-weight="700" fill="#38BDF8">$ <tspan fill="#F8FAFC">wx-lite tap "#inc-btn" --json</tspan></text>
+        <text x="96" y="272" class="mono" font-size="15" fill="#34D399">-&gt; {"ok": true, "tapped": true}</text>
+      </g>
+
+      <!-- Command 2 -->
+      <g class="s4-l2">
+        <rect x="76" y="312" width="658" height="90" rx="10" fill="#111C2E" stroke="#1E293B" stroke-width="1"/>
+        <text x="96" y="342" class="mono" font-size="15" font-weight="700" fill="#38BDF8">$ <tspan fill="#F8FAFC">wx-lite state --json</tspan></text>
+        <text x="96" y="378" class="mono" font-size="15" fill="#7DD3FC">-&gt; {"rss_mb": 10.08, "route": "pages/index/index"}</text>
+      </g>
+
+      <!-- Command 3 -->
+      <g class="s4-l3">
+        <rect x="76" y="418" width="658" height="96" rx="10" fill="#111C2E" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.2"/>
+        <text x="96" y="448" class="mono" font-size="15" font-weight="700" fill="#38BDF8">$ <tspan fill="#F8FAFC">wx-lite dom --json</tspan></text>
+        <text x="96" y="484" class="mono" font-size="15" fill="#FBBF24">-&gt; {"tag": "text", "text": "Count: 1"}</text>
+      </g>
+
+      <!-- Right Phone Mockup (Count 0 -> Count 1 + Tap Ripple) -->
+      <rect x="790" y="146" width="438" height="390" rx="30" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+      <rect x="804" y="160" width="410" height="362" rx="22" fill="#F3F4F6"/>
+
+      <!-- Nav Bar -->
+      <rect x="804" y="160" width="410" height="52" rx="22" fill="#FFFFFF"/>
+      <rect x="804" y="190" width="410" height="22" fill="#FFFFFF"/>
+      <line x1="804" y1="212" x2="1214" y2="212" stroke="#E5E7EB" stroke-width="1"/>
+      <text x="1009" y="194" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#111827">wx-lite</text>
+      <rect x="1120" y="175" width="76" height="26" rx="13" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1"/>
+      <circle cx="1140" cy="188" r="2.2" fill="#111827"/>
+      <circle cx="1147" cy="188" r="2.2" fill="#111827"/>
+      <circle cx="1154" cy="188" r="2.2" fill="#111827"/>
+      <line x1="1164" y1="180" x2="1164" y2="196" stroke="#D1D5DB" stroke-width="1"/>
+      <circle cx="1180" cy="188" r="5" fill="none" stroke="#111827" stroke-width="1.5"/>
+      <circle cx="1180" cy="188" r="2" fill="#111827"/>
+
+      <!-- Display Card -->
+      <rect x="828" y="236" width="362" height="142" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+      <text x="850" y="266" class="mono" font-size="12" fill="#6B7280">pages/index/index · AI Verified</text>
+
+      <!-- Count: 0 fading out -->
+      <g class="count-zero">
+        <text x="1009" y="324" text-anchor="middle" class="mono" font-size="40" font-weight="800" fill="#6B7280">Count: 0</text>
+      </g>
+      <!-- Count: 1 popping in -->
+      <g class="count-one">
+        <rect x="898" y="280" width="222" height="62" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+        <text x="1009" y="324" text-anchor="middle" class="mono" font-size="40" font-weight="800" fill="#059669">Count: 1</text>
+      </g>
+      <text x="1009" y="362" text-anchor="middle" class="mono" font-size="12" fill="#059669">DOM mutated &amp; asserted via --json</text>
+
+      <!-- #inc-btn + Tap Ripple -->
+      <rect x="828" y="400" width="362" height="56" rx="10" fill="#07C160"/>
+      <text x="1009" y="434" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#FFFFFF">+1 Increment (#inc-btn)</text>
+      <circle cx="1009" cy="428" r="24" fill="none" stroke="#ECFDF5" stroke-width="3" class="tap-ripple"/>
+      <circle cx="1009" cy="428" r="10" fill="#FFFFFF" fill-opacity="0.35" class="tap-ripple"/>
+
+      <text x="1009" y="494" text-anchor="middle" class="mono" font-size="12" fill="#6B7280">Headless Chrome + wx-lite CLI · Exit 0 on pass</text>
+
+      <!-- Bottom CTA Pill -->
+      <rect x="52" y="552" width="1176" height="54" rx="14" fill="url(#ctaGrad)" stroke="#10B981" stroke-opacity="0.65" stroke-width="1.4"/>
+      <text x="640" y="584" text-anchor="middle" class="mono" font-size="15" font-weight="700" fill="#ECFDF5">curl -fsSL https://github.com/MainListActivity/wx-lite/releases/... | tar -xz   <tspan fill="#34D399">|</tspan>   <tspan fill="#7DD3FC">brew/cargo/binary Ready</tspan></text>
+    </g>
+
+  </g>
+
+  <!-- Persistent Bottom Timeline Bar -->
+  <g id="bottom-timeline">
+    <rect x="32" y="636" width="1216" height="64" rx="14" fill="#0F172A" fill-opacity="0.9" stroke="#1E293B" stroke-width="1.2"/>
+
+    <!-- 20s Progress Track & Fill -->
+    <line x1="52" y1="650" x2="1228" y2="650" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+    <line x1="52" y1="650" x2="1228" y2="650" stroke="url(#progressGrad)" stroke-width="4" stroke-linecap="round" class="progress-line"/>
+
+    <!-- 4 Chapter Pills -->
+    <g class="pill-1">
+      <rect x="52" y="661" width="282" height="28" rx="8" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="193" y="680" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#6EE7B7">01 10MB极速平替</text>
+    </g>
+
+    <g class="pill-2">
+      <rect x="350" y="661" width="282" height="28" rx="8" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="491" y="680" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#6EE7B7">02 一行命令热重载</text>
+    </g>
+
+    <g class="pill-3">
+      <rect x="648" y="661" width="282" height="28" rx="8" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="789" y="680" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#7DD3FC">03 wx:// 断点调试</text>
+    </g>
+
+    <g class="pill-4">
+      <rect x="946" y="661" width="282" height="28" rx="8" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="1087" y="680" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#6EE7B7">04 AI --json 闭环操控</text>
+    </g>
+  </g>
+</svg>
