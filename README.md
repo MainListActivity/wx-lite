@@ -4,7 +4,13 @@
 > *Ultra-lightweight (~10MB server RSS), clean-room, AI-friendly WeChat MiniProgram `dist` preview & debugging Rust CLI.*
 
 <p align="center">
-  <img src="./assets/promo.svg" width="100%" alt="wx-lite 宣传演示动画" />
+  <a href="https://github.com/MainListActivity/wx-lite/releases/download/v0.1.0/wx-lite-promo.mp4">
+    <img src="./assets/promo.svg" width="100%" alt="wx-lite 宣传演示动画" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/MainListActivity/wx-lite/releases/download/v0.1.0/wx-lite-promo.mp4">🎬 点击观看 / 下载 1080p 有声宣传视频 (MP4)</a>
 </p>
 
 ---
