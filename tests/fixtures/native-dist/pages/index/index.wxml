@@ -1,0 +1,21 @@
+<view class="container">
+  <counter-card title="Native Counter" count="{{count}}" bind:inc="onHandleInc">
+    <text>Projected slot content from index page</text>
+  </counter-card>
+
+  <view class="actions">
+    <button id="toggle-tips-btn" bindtap="onToggleTips">Toggle Tips</button>
+    <button id="go-detail-btn" type="primary" bindtap="onGoDetail">Open Detail (?id=42)</button>
+    <button id="go-subpkg-btn" bindtap="onGoSubpkg">Open Subpackage</button>
+  </view>
+
+  <view wx:if="{{showTips}}" class="tips-box">
+    <text>Tips enabled! Items:</text>
+    <view wx:for="{{items}}" wx:key="*this" class="list-item">
+      <text>{{index + 1}}. {{item}}</text>
+    </view>
+  </view>
+  <view wx:else class="tips-box muted">
+    <text>Tips hidden</text>
+  </view>
+</view>

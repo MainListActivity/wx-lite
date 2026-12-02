@@ -1,0 +1,4 @@
+.taro-index-note {
+  font-size: 24rpx;
+  color: #6b7280;
+}

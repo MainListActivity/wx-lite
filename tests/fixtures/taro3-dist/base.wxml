@@ -1,0 +1,35 @@
+<wxs module="xs" src="./utils.wxs" />
+
+<template name="tmpl_0_0">
+  <block wx:for="{{root.cn}}" wx:key="uid">
+    <template is="{{xs.b(item.nn, 'tmpl_0_')}}" data="{{i: item}}" />
+  </block>
+</template>
+
+<template name="tmpl_0_view">
+  <view id="{{i.uid}}" class="{{xs.a(i.cl, '')}}" style="{{xs.a(i.st, '')}}" data-sid="{{i.uid}}" bindtap="{{xs.e(i.uid, 'eh')}}">
+    <block wx:for="{{i.cn}}" wx:key="uid">
+      <template is="{{xs.b(item.nn, 'tmpl_0_')}}" data="{{i: item}}" />
+    </block>
+  </view>
+</template>
+
+<template name="tmpl_0_catch_view">
+  <view id="{{i.uid}}" class="{{xs.a(i.cl, '')}}" style="{{xs.a(i.st, '')}}" data-sid="{{i.uid}}" catchtap="{{xs.e(i.uid, 'eh')}}">
+    <block wx:for="{{i.cn}}" wx:key="uid">
+      <template is="{{xs.b(item.nn, 'tmpl_0_')}}" data="{{i: item}}" />
+    </block>
+  </view>
+</template>
+
+<template name="tmpl_0_text">
+  <text id="{{i.uid}}" class="{{xs.a(i.cl, '')}}" style="{{xs.a(i.st, '')}}">{{xs.a(i.v, '')}}<block wx:for="{{i.cn}}" wx:key="uid"><template is="{{xs.b(item.nn, 'tmpl_0_')}}" data="{{i: item}}" /></block></text>
+</template>
+
+<template name="tmpl_0_button">
+  <button id="{{i.uid}}" class="{{xs.a(i.cl, '')}}" style="{{xs.a(i.st, '')}}" data-sid="{{i.uid}}" bindtap="{{xs.e(i.uid, 'eh')}}">
+    <block wx:for="{{i.cn}}" wx:key="uid">
+      <template is="{{xs.b(item.nn, 'tmpl_0_')}}" data="{{i: item}}" />
+    </block>
+  </button>
+</template>

@@ -1,0 +1,25 @@
+[package]
+name = "wx-lite"
+version = "0.1.0"
+edition = "2021"
+description = "Ultra-lightweight (<30MB RAM), AI-friendly WeChat MiniProgram dist preview & debug Rust CLI"
+license = "MIT"
+repository = "https://github.com/MainListActivity/wx-lite"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs", "sync", "time", "signal"] }
+axum = { version = "0.7.9", features = ["ws"] }
+notify = "6.1.1"
+ureq = { version = "2.12.1", features = ["json"] }
+glass-easel-template-compiler = { version = "1.2.2", default-features = false }
+glass-easel-stylesheet-compiler = { version = "1.2.2", default-features = false }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = true

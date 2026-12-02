@@ -1,0 +1,9 @@
+page {
+  background-color: #f6f6f6;
+  font-size: 28rpx;
+  color: #1f2937;
+}
+
+.container {
+  padding: 24rpx;
+}

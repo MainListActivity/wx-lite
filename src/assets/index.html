@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>wx-lite Simulator</title>
+  <link rel="stylesheet" href="/__wx_lite/shell.css" />
+</head>
+<body>
+  <div id="wx-shell">
+    <header id="wx-toolbar">
+      <div class="tb-left">
+        <span class="tb-brand">wx-lite</span>
+        <span id="tb-route" class="tb-badge">loading...</span>
+        <span id="tb-ws-status" class="tb-status offline">Disconnected</span>
+      </div>
+      <div class="tb-center">
+        <label class="tb-label" for="device-preset">Device</label>
+        <select id="device-preset" class="tb-select">
+          <option value="iphone14" selected>iPhone 14 (375×812)</option>
+          <option value="iphonese">iPhone SE (375×667)</option>
+          <option value="pixel7">Pixel 7 (412×915)</option>
+          <option value="responsive">Responsive (100%)</option>
+        </select>
+        <button id="btn-reload" class="tb-btn" title="Reload MiniProgram">Reload</button>
+      </div>
+      <div class="tb-right">
+        <span class="tb-hint" title="Open Chrome DevTools Sources to set breakpoints in wx:// files">DevTools: <code>wx://</code></span>
+        <button id="btn-toggle-inspector" class="tb-btn active">Inspector</button>
+      </div>
+    </header>
+
+    <main id="wx-workspace">
+      <section id="wx-stage">
+        <div id="wx-phone-frame" class="preset-iphone14">
+          <div id="wx-statusbar">
+            <span class="sb-time">9:41</span>
+            <span class="sb-notch"></span>
+            <span class="sb-icons">5G · 100%</span>
+          </div>
+
+          <div id="wx-navbar">
+            <div class="nb-left">
+              <button id="wx-nav-back" class="nb-back hidden" title="Navigate Back">‹</button>
+            </div>
+            <div id="wx-nav-title" class="nb-title">MiniProgram</div>
+            <div class="nb-right">
+              <div class="wx-capsule" aria-label="WeChat Capsule">
+                <span class="cap-dots">···</span>
+                <span class="cap-sep"></span>
+                <span class="cap-circle">◎</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="wx-app-viewport"></div>
+
+          <nav id="wx-tabbar" class="hidden"></nav>
+
+          <div id="wx-overlay-root"></div>
+        </div>
+      </section>
+
+      <aside id="wx-inspector">
+        <div class="insp-tabs">
+          <button class="insp-tab active" data-tab="appdata">AppData</button>
+          <button class="insp-tab" data-tab="stack">PageStack</button>
+          <button class="insp-tab" data-tab="mocks">Mocks</button>
+          <button class="insp-tab" data-tab="console">Console</button>
+        </div>
+
+        <div class="insp-body">
+          <div id="panel-appdata" class="insp-panel active">
+            <div class="panel-header">
+              <span>Current Page Data</span>
+              <button id="btn-refresh-appdata" class="mini-btn">Refresh</button>
+            </div>
+            <pre id="appdata-json" class="json-pre">{}</pre>
+          </div>
+
+          <div id="panel-stack" class="insp-panel">
+            <div class="panel-header">
+              <span>Active Page Stack</span>
+            </div>
+            <div id="stack-list" class="stack-list"></div>
+          </div>
+
+          <div id="panel-mocks" class="insp-panel">
+            <div class="panel-header">
+              <span>API &amp; URL Mocks</span>
+              <button id="btn-save-mocks" class="mini-btn">Apply</button>
+            </div>
+            <p class="insp-note">JSON object with <code>{"apis": {...}, "urls": {...}}</code>. Changes sync to server &amp; runtime.</p>
+            <textarea id="mocks-editor" class="mocks-textarea" spellcheck="false"></textarea>
+            <div id="mocks-status" class="mocks-status"></div>
+          </div>
+
+          <div id="panel-console" class="insp-panel">
+            <div class="panel-header">
+              <span>Runtime Logs</span>
+              <button id="btn-clear-logs" class="mini-btn">Clear</button>
+            </div>
+            <p class="insp-note">Tip: Open Chrome DevTools (<code>F12</code> / <code>⌥⌘I</code>) → Sources → <code>wx://</code> for breakpoints &amp; Network tab.</p>
+            <div id="console-list" class="console-list"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/__wx_lite/runtime.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<view class="counter-card">
+  <view class="card-header">
+    <text class="card-title">{{title}}</text>
+    <text class="card-count">Value: {{count}} (local clicks: {{clicks}})</text>
+  </view>
+  <button id="comp-inc-btn" class="card-btn" type="primary" size="mini" bindtap="onIncTap">+1</button>
+  <view class="card-slot">
+    <slot></slot>
+  </view>
+</view>

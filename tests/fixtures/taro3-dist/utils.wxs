@@ -1,0 +1,19 @@
+var a = function (val, fallback) {
+  return val != null ? val : (fallback != null ? fallback : '');
+};
+
+var b = function (nn, prefix) {
+  if (!nn) return prefix + 'view';
+  if (nn === '#text') return prefix + 'text';
+  return prefix + nn;
+};
+
+var e = function (uid, handler) {
+  return uid ? (handler || 'eh') : '';
+};
+
+module.exports = {
+  a: a,
+  b: b,
+  e: e
+};
